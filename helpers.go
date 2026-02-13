@@ -30,7 +30,7 @@ func NewDynamoDB(t testing.TB) (*dynamodb.Client, func()) {
 		Tag:        dynamoDBLocalTag,
 
 		PortBindings: map[docker.Port][]docker.PortBinding{
-			"0/tcp": {{HostIP: "localhost", HostPort: "8000/tcp"}},
+			"0/tcp": {{HostIP: "127.0.0.1", HostPort: "8000/tcp"}},
 		},
 	}
 	resource, err := pool.RunWithOptions(runOpt)
